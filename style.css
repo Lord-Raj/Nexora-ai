@@ -1,0 +1,76 @@
+:root {
+  --bg:#09091b; --panel:#101027; --panel2:#151532; --line:rgba(177,165,255,.13);
+  --text:#f4f2ff; --muted:#9b99b9; --purple:#9167ff; --blue:#42a5ff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 75% 0%,rgba(95,54,190,.16),transparent 38%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;min-height:100vh}
+button,textarea{font:inherit}
+button{cursor:pointer}
+.app-shell{display:flex;min-height:100vh}
+.sidebar{width:255px;flex:0 0 255px;background:rgba(12,12,31,.94);border-right:1px solid var(--line);padding:26px 17px;display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;color:var(--text);text-decoration:none;font:700 21px "Space Grotesk",sans-serif;letter-spacing:1.3px;padding:0 8px 31px}
+.brand-mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#a47aff,#4b79ff);box-shadow:0 0 25px #805bff55;font-size:21px}
+.brand-ai{color:#9b82ff}
+.new-chat{border:1px solid rgba(158,127,255,.42);border-radius:12px;background:linear-gradient(100deg,rgba(127,82,255,.19),rgba(63,137,255,.12));color:#fff;padding:12px 14px;text-align:left;font-weight:600}
+.new-chat span{font-size:19px;margin-right:9px;color:#b99dff}
+.nav-label{font-size:10px;letter-spacing:1.8px;color:#777596;font-weight:700;margin:31px 10px 12px}
+.tool-nav{display:grid;gap:6px}
+.tool-link{border:0;background:transparent;color:#aaa8c5;padding:12px 13px;border-radius:10px;text-align:left;font-size:13px;transition:.2s}
+.tool-link span{display:inline-block;width:25px;color:#a58aff;font-weight:700}
+.tool-link:hover,.tool-link.active{background:rgba(130,99,255,.14);color:#fff}
+.tool-link.active{box-shadow:inset 2px 0 #9d7aff}
+.sidebar-bottom{margin-top:auto;padding:14px 8px 0;border-top:1px solid var(--line)}
+.status-pill{font-size:11px;color:#c4c1dc;display:flex;align-items:center;gap:8px}
+.status-dot,.online-indicator{width:7px;height:7px;border-radius:50%;background:#54d6a0;box-shadow:0 0 10px #54d6a088}
+.sidebar-note{font-size:11px;color:#777591;margin:10px 0 0}
+.main-area{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:rgba(10,10,27,.56)}
+.topbar-title{font:600 14px "Space Grotesk",sans-serif;color:#e6e1ff}
+.topbar-right{display:flex;align-items:center;gap:9px;color:#aaa7c4;font-size:11px}
+.mobile-menu,.mobile-brand{display:none}
+.chat-layout{width:min(900px,100%);margin:0 auto;min-height:calc(100vh - 68px);display:flex;flex-direction:column;padding:34px 34px 20px}
+.welcome{margin:auto 0 25px;text-align:center;padding-top:20px}
+.orb{width:66px;height:66px;margin:0 auto 20px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(135deg,#a274ff,#397dff);box-shadow:0 0 55px rgba(126,87,255,.32);font-size:31px}
+.eyebrow{font-size:10px;letter-spacing:2.4px;color:#a88aff;font-weight:700}
+h1{font:600 clamp(28px,5vw,44px) "Space Grotesk",sans-serif;letter-spacing:-1.8px;margin:12px 0}
+h1 span{background:linear-gradient(90deg,#b18aff,#55b4ff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.welcome-copy{color:var(--muted);font-size:14px;line-height:1.7;max-width:470px;margin:0 auto}
+.suggestions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:28px auto 0;max-width:650px}
+.suggestion{border:1px solid var(--line);background:rgba(26,25,57,.76);color:#d8d4f4;border-radius:12px;padding:11px 13px;font-size:11px;transition:.2s}
+.suggestion:hover{border-color:#8e70ff;background:rgba(112,79,221,.18);transform:translateY(-2px)}
+.messages{display:flex;flex-direction:column;gap:18px;padding:10px 0 25px}
+.message{display:flex;gap:11px;max-width:88%;animation:fadeIn .2s ease}
+.message.user{align-self:flex-end;flex-direction:row-reverse}
+.avatar{width:30px;height:30px;flex:0 0 30px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#855eff,#398fff);font-size:14px}
+.message.user .avatar{background:#292746;color:#c5b9ff}
+.bubble{padding:12px 15px;border:1px solid var(--line);border-radius:4px 14px 14px 14px;background:rgba(21,20,48,.86);font-size:13px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.message.user .bubble{background:linear-gradient(120deg,rgba(104,72,204,.28),rgba(43,113,199,.2));border-radius:14px 4px 14px 14px}
+.bubble.error{border-color:rgba(255,119,119,.35);color:#ffb7b7}
+.composer-wrap{margin-top:auto;padding-top:10px}
+.composer{border:1px solid rgba(158,130,255,.28);border-radius:17px;background:rgba(18,17,43,.96);padding:13px 14px 10px;box-shadow:0 12px 50px rgba(0,0,0,.2),0 0 30px rgba(103,70,211,.06)}
+textarea{width:100%;resize:none;max-height:150px;min-height:42px;border:0;outline:0;background:transparent;color:#fff;font-size:13px;line-height:1.6;padding:5px 3px}
+textarea::placeholder{color:#777493}
+.composer-footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.composer-hint{font-size:10px;color:#777594}
+.composer-hint span{color:#a98bff}
+.send-button{width:34px;height:34px;border:0;border-radius:11px;color:#fff;background:linear-gradient(135deg,#a06fff,#4a8cff);font-size:21px;box-shadow:0 4px 18px #7554d944}
+.send-button:disabled{opacity:.5;cursor:not-allowed}
+.legal-note{text-align:center;font-size:9px;color:#686682;margin:10px 0 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:10px 15px;background:#292344;border:1px solid #8066ce;border-radius:10px;color:white;font-size:12px;opacity:0;pointer-events:none;transition:.2s}
+.toast.show{opacity:1}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:720px){
+ .sidebar{position:fixed;inset:0 auto 0 0;transform:translateX(-105%);transition:.25s;width:270px;box-shadow:20px 0 60px #0008}
+ .sidebar.open{transform:translateX(0)}
+ .topbar{height:58px;padding:0 17px}
+ .mobile-menu{display:block;border:0;background:transparent;color:#cfc9ee;font-size:20px;padding:5px 10px 5px 0}
+ .mobile-brand{display:inline;color:#b69aff;margin-right:10px}
+ .topbar-title{font-size:12px}
+ .topbar-right{font-size:10px}
+ .chat-layout{min-height:calc(100vh - 58px);padding:22px 15px 15px}
+ .welcome{margin:auto 0 20px}
+ .suggestions{gap:7px;margin-top:20px}
+ .suggestion{font-size:10px;padding:10px}
+ .message{max-width:96%}
+ .composer-hint{font-size:9px}
+}

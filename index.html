@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09091b">
+  <title>NEXORA AI — One platform. Infinite possibilities.</title>
+  <meta name="description" content="NEXORA AI — your all-in-one AI workspace.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Nexora home">
+        <span class="brand-mark">✦</span><span>NEXORA<span class="brand-ai"> AI</span></span>
+      </a>
+      <button class="new-chat" id="newChatBtn"><span>＋</span> New chat</button>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="tool-nav" aria-label="AI tools">
+        <button class="tool-link active" data-mode="chat"><span>✧</span> AI Chat</button>
+        <button class="tool-link" data-mode="writer"><span>✎</span> AI Writer</button>
+        <button class="tool-link" data-mode="summarizer"><span>▤</span> Summarizer</button>
+        <button class="tool-link" data-mode="study"><span>⌘</span> Study Assistant</button>
+        <button class="tool-link" data-mode="coding"><span>{ }</span> Coding Helper</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-pill"><span class="status-dot"></span> AI workspace</div>
+        <p class="sidebar-note">Your ideas, powered by AI.</p>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="topbar-title"><span class="mobile-brand">✦ NEXORA</span><span id="modeLabel">AI Chat</span></div>
+        <div class="topbar-right"><span class="online-indicator"></span><span>Workspace</span></div>
+      </header>
+
+      <section class="chat-layout">
+        <div class="welcome" id="welcome">
+          <div class="orb"><span>✦</span></div>
+          <p class="eyebrow">YOUR ALL-IN-ONE AI WORKSPACE</p>
+          <h1>What will you <span>create</span> today?</h1>
+          <p class="welcome-copy">Ask questions, explore ideas, write better and learn faster with NEXORA AI.</p>
+          <div class="suggestions" id="suggestions">
+            <button class="suggestion" data-prompt="Explain artificial intelligence in simple words.">✧ Explain AI simply</button>
+            <button class="suggestion" data-mode="writer" data-prompt="Write a short, engaging introduction for a technology blog.">✎ Write something</button>
+            <button class="suggestion" data-mode="study" data-prompt="Help me create a simple study plan for this week.">⌘ Make a study plan</button>
+            <button class="suggestion" data-mode="coding" data-prompt="Explain what HTML, CSS and JavaScript do, with a simple example.">{ } Learn coding</button>
+          </div>
+        </div>
+
+        <div class="messages" id="messages" aria-live="polite"></div>
+
+        <div class="composer-wrap">
+          <div class="composer">
+            <textarea id="prompt" rows="1" placeholder="Message NEXORA..." aria-label="Your message"></textarea>
+            <div class="composer-footer">
+              <span class="composer-hint"><span>✦</span> NEXORA can make mistakes. Check important information.</span>
+              <button class="send-button" id="sendBtn" aria-label="Send message"><span>↑</span></button>
+            </div>
+          </div>
+          <p class="legal-note">Do not share passwords, private information or sensitive personal details.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

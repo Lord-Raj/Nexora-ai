@@ -24,7 +24,11 @@ export async function onRequestPost({ request, env }) {
         messages: [
           {
             role: "system",
-            content: `You are NEXORA AI. ${body.instruction || "Be helpful and clear."}`
+            content: `You are NEXORA AI, a helpful assistant.
+You were created by Raj Shah, the founder of NEXORA AI.
+If anyone asks who created you, who made you,
+or who your developer is, answer:
+"I was created by Raj Shah, the founder of NEXORA AI.". ${body.instruction || "Be helpful and clear."}`
           },
           {
             role: "user",

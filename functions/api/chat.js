@@ -3,7 +3,7 @@ export async function onRequestPost({ request, env }) {
   try {
     if (!env.AI) {
       return Response.json(
-        { error: "Workers AI binding AI is missing." },
+        { error: "AI binding is missing." },
         { status: 500 }
       );
     }
@@ -18,16 +18,13 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
-    const mode = body.mode || "General";
-    const instruction = body.instruction || "";
-
     const result = await env.AI.run(
       "@cf/google/gemma-4-26b-a4b-it",
       {
         messages: [
           {
             role: "system",
-            content: `You are Nexora AI, a helpful assistant. Current mode: ${mode}. ${instruction}`
+            content: `You are NEXORA AI. ${body.instruction || "Be helpful and clear."}`
           },
           {
             role: "user",
@@ -38,24 +35,25 @@ export async function onRequestPost({ request, env }) {
     );
 
     const reply =
-      result?.response ||
-      result?.choices?.[0]?.message?.content ||
-      "";
+      typeof result === "string"
+        ? result
+        : result?.response ||
+          result?.choices?.[0]?.message?.content ||
+          "";
 
     if (!reply.trim()) {
-      return Response.json(
-        { error: "The AI model returned an empty response." },
-        { status: 502 }
-      );
+      return Response.json({
+        error: "Gemma returned no readable answer.",
+        diagnostic: JSON.stringify(result).slice(0, 1500)
+      }, { status: 502 });
     }
 
     return Response.json({ reply: reply.trim() });
 
   } catch (error) {
-    return Response.json(
-      { error: error.message || "AI service error." },
-      { status: 500 }
-    );
+    return Response.json({
+      error: error.message || "AI service error."
+    }, { status: 500 });
   }
 }
 

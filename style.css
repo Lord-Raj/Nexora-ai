@@ -771,3 +771,246 @@ textarea::placeholder{color:#777493}
     scroll-behavior:auto!important;
   }
 }
+
+/* =====================================
+   NEXORA 2.0 — PRODUCT DESIGN SYSTEM
+===================================== */
+
+.product-heading {
+  animation: fadeIn .4s ease;
+}
+
+.product-workspace {
+  min-height: 450px;
+  animation: fadeIn .4s ease;
+}
+
+.product-dashboard {
+  display: grid;
+  gap: 24px;
+}
+
+.product-welcome {
+  padding: 8px 0 12px;
+}
+
+.product-welcome h2 {
+  font: 600 25px "Space Grotesk", sans-serif;
+  margin: 8px 0;
+}
+
+.product-welcome p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.product-tool-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: linear-gradient(
+    145deg,
+    rgba(34, 29, 75, .8),
+    rgba(16, 16, 39, .95)
+  );
+  color: var(--text);
+  transition: .2s ease;
+}
+
+.product-tool-card:hover {
+  border-color: rgba(151, 119, 255, .6);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(90, 62, 180, .13);
+}
+
+.product-tool-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(
+    135deg,
+    rgba(157, 112, 255, .25),
+    rgba(57, 135, 255, .2)
+  );
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+.product-tool-card h3 {
+  font: 600 15px "Space Grotesk", sans-serif;
+  margin: 0 0 8px;
+}
+
+.product-tool-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.product-panel {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: rgba(15, 15, 39, .85);
+}
+
+.product-panel h2 {
+  font: 600 19px "Space Grotesk", sans-serif;
+  margin: 0 0 15px;
+}
+
+.product-panel label {
+  display: block;
+  margin: 13px 0 7px;
+  color: #c9c1ed;
+  font-size: 12px;
+}
+
+.product-panel input,
+.product-panel textarea,
+.product-panel select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  outline: none;
+  color: var(--text);
+  background: #0b0b22;
+  font: inherit;
+  font-size: 13px;
+}
+
+.product-panel textarea {
+  min-height: 115px;
+  resize: vertical;
+}
+
+.product-panel input:focus,
+.product-panel textarea:focus,
+.product-panel select:focus {
+  border-color: var(--purple);
+}
+
+.product-action {
+  border: 0;
+  border-radius: 11px;
+  padding: 12px 17px;
+  color: white;
+  font-weight: 700;
+  background: linear-gradient(110deg, #9060ef, #398bff);
+  transition: .2s;
+}
+
+.product-action:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.product-action:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.product-result {
+  margin-top: 18px;
+  padding: 17px;
+  border: 1px solid rgba(145, 103, 255, .25);
+  border-radius: 12px;
+  background: rgba(107, 75, 190, .09);
+  color: #e9e5ff;
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.product-empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 25px 10px;
+  font-size: 13px;
+}
+
+.product-section-title {
+  font: 600 17px "Space Grotesk", sans-serif;
+  margin: 5px 0 0;
+}
+
+.product-stat {
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(22, 21, 52, .8);
+}
+
+.product-stat strong {
+  display: block;
+  font: 600 23px "Space Grotesk", sans-serif;
+}
+
+.product-stat span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.product-list {
+  display: grid;
+  gap: 10px;
+}
+
+.product-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: rgba(22, 21, 52, .6);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.product-list-item button {
+  margin-left: auto;
+}
+
+.product-notice {
+  padding: 13px;
+  border-radius: 11px;
+  color: #c9c1ed;
+  background: rgba(112, 84, 200, .12);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@media(max-width:720px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-panel {
+    padding: 16px;
+  }
+
+  .product-tool-card {
+    padding: 17px;
+  }
+
+  .product-welcome h2 {
+    font-size: 22px;
+  }
+}
+

@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,69 +7,267 @@
   <meta name="theme-color" content="#09091b">
   <title>NEXORA AI — One platform. Infinite possibilities.</title>
   <meta name="description" content="NEXORA AI — your all-in-one AI workspace.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#" aria-label="Nexora home">
-        <span class="brand-mark">✦</span><span>NEXORA<span class="brand-ai"> AI</span></span>
-      </a>
-      <button class="new-chat" id="newChatBtn"><span>＋</span> New chat</button>
-      <p class="nav-label">WORKSPACE</p>
-      <nav class="tool-nav" aria-label="AI tools">
-        <button class="tool-link active" data-mode="chat"><span>✧</span> AI Chat</button>
-        <button class="tool-link" data-mode="writer"><span>✎</span> AI Writer</button>
-        <button class="tool-link" data-mode="summarizer"><span>▤</span> Summarizer</button>
-        <button class="tool-link" data-mode="study"><span>⌘</span> Study Assistant</button>
-        <button class="tool-link" data-mode="coding"><span>{ }</span> Coding Helper</button>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="status-pill"><span class="status-dot"></span> AI workspace</div>
-        <p class="sidebar-note">Your ideas, powered by AI.</p>
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+
+    <a class="brand" href="#" aria-label="Nexora home">
+      <span class="brand-mark">✦</span>
+      <span>NEXORA<span class="brand-ai"> AI</span></span>
+    </a>
+
+    <button class="new-chat" id="newChatBtn">
+      <span>＋</span> New chat
+    </button>
+
+    <p class="nav-label">AI WORKSPACE</p>
+
+    <nav class="tool-nav" aria-label="AI tools">
+      <button class="tool-link active" data-mode="chat">✧ AI Chat</button>
+      <button class="tool-link" data-mode="writer">✎ AI Writer</button>
+      <button class="tool-link" data-mode="summarizer">▤ Summarizer</button>
+      <button class="tool-link" data-mode="study">⌘ Study Assistant</button>
+      <button class="tool-link" data-mode="coding">{ } Coding Helper</button>
+    </nav>
+
+    <p class="nav-label">NEXORA ECOSYSTEM</p>
+
+    <nav class="tool-nav" aria-label="NEXORA products">
+      <button class="tool-link product-link" data-product="edunova">🎓 EduNova</button>
+      <button class="tool-link product-link" data-product="clipforge">🎬 ClipForge</button>
+      <button class="tool-link product-link" data-product="moneymap">💰 MoneyMap</button>
+      <button class="tool-link product-link" data-product="portify">💼 Portify</button>
+      <button class="tool-link product-link" data-product="designdeck">🎨 DesignDeck</button>
+      <button class="tool-link product-link" data-product="taskflow">✓ TaskFlow</button>
+      <button class="tool-link product-link" data-product="gamesphere">🎮 GameSphere</button>
+      <button class="tool-link product-link" data-product="pixelmarket">🛍 PixelMarket</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="profile-shortcut" id="profileBtn">
+        <span class="profile-avatar">N</span>
+        <span>
+          <strong id="sidebarUsername">NEXORA USER</strong>
+          <small>View profile</small>
+        </span>
+        <span class="profile-arrow">›</span>
+      </button>
+
+      <div class="status-pill">
+        <span class="status-dot"></span> AI workspace
       </div>
-    </aside>
 
-    <main class="main-area">
-      <header class="topbar">
-        <button class="icon-button mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
-        <div class="topbar-title"><span class="mobile-brand">✦ NEXORA</span><span id="modeLabel">AI Chat</span></div>
-        <div class="topbar-right"><span class="online-indicator"></span><span>Workspace</span></div>
-      </header>
+      <p class="sidebar-note">Your ideas, powered by AI.</p>
+    </div>
 
-      <section class="chat-layout">
-        <div class="welcome" id="welcome">
-          <div class="orb"><span>✦</span></div>
-          <p class="eyebrow">YOUR ALL-IN-ONE AI WORKSPACE</p>
-          <h1>What will you <span>create</span> today?</h1>
-          <p class="welcome-copy">Ask questions, explore ideas, write better and learn faster with NEXORA AI.</p>
-          <div class="suggestions" id="suggestions">
-            <button class="suggestion" data-prompt="Explain artificial intelligence in simple words.">✧ Explain AI simply</button>
-            <button class="suggestion" data-mode="writer" data-prompt="Write a short, engaging introduction for a technology blog.">✎ Write something</button>
-            <button class="suggestion" data-mode="study" data-prompt="Help me create a simple study plan for this week.">⌘ Make a study plan</button>
-            <button class="suggestion" data-mode="coding" data-prompt="Explain what HTML, CSS and JavaScript do, with a simple example.">{ } Learn coding</button>
+  </aside>
+
+  <main class="main-area">
+
+    <header class="topbar">
+      <button class="icon-button mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+
+      <div class="topbar-title">
+        <span class="mobile-brand">✦ NEXORA</span>
+        <span id="modeLabel">AI Chat</span>
+      </div>
+
+      <div class="topbar-right">
+        <span class="online-indicator"></span>
+        <span>Workspace</span>
+        <button class="profile-top-button" id="topProfileBtn" aria-label="Open profile">
+          N
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN AI CHAT -->
+
+    <section class="chat-layout" id="chatSection">
+
+      <div class="welcome" id="welcome">
+        <div class="orb"><span>✦</span></div>
+
+        <p class="eyebrow">YOUR ALL-IN-ONE AI WORKSPACE</p>
+
+        <h1>What will you <span>create</span> today?</h1>
+
+        <p class="welcome-copy">
+          Ask questions, explore ideas, write better and learn faster with NEXORA AI.
+        </p>
+
+        <div class="suggestions" id="suggestions">
+          <button class="suggestion" data-prompt="Explain artificial intelligence in simple words.">
+            ✧ Explain AI simply
+          </button>
+
+          <button class="suggestion" data-mode="writer" data-prompt="Write a short, engaging introduction for a technology blog.">
+            ✎ Write something
+          </button>
+
+          <button class="suggestion" data-mode="study" data-prompt="Help me create a simple study plan for this week.">
+            ⌘ Make a study plan
+          </button>
+
+          <button class="suggestion" data-mode="coding" data-prompt="Explain what HTML, CSS and JavaScript do, with a simple example.">
+            { } Learn coding
+          </button>
+        </div>
+      </div>
+
+      <div class="messages" id="messages" aria-live="polite"></div>
+
+      <div class="composer-wrap">
+        <div class="composer">
+          <textarea id="prompt" rows="1" placeholder="Message NEXORA..." aria-label="Your message"></textarea>
+
+          <div class="composer-footer">
+            <span class="composer-hint">
+              <span>✦</span> NEXORA can make mistakes. Check important information.
+            </span>
+
+            <button class="send-button" id="sendBtn" aria-label="Send message">
+              <span>↑</span>
+            </button>
           </div>
         </div>
 
-        <div class="messages" id="messages" aria-live="polite"></div>
+        <p class="legal-note">
+          Do not share passwords, private information or sensitive personal details.
+        </p>
+      </div>
 
-        <div class="composer-wrap">
-          <div class="composer">
-            <textarea id="prompt" rows="1" placeholder="Message NEXORA..." aria-label="Your message"></textarea>
-            <div class="composer-footer">
-              <span class="composer-hint"><span>✦</span> NEXORA can make mistakes. Check important information.</span>
-              <button class="send-button" id="sendBtn" aria-label="Send message"><span>↑</span></button>
+    </section>
+
+    <!-- ECOSYSTEM DASHBOARD -->
+
+    <section class="product-section" id="productSection" hidden>
+
+      <div class="product-heading">
+        <p class="eyebrow">THE NEXORA ECOSYSTEM</p>
+        <h1 id="productHeading">Explore NEXORA</h1>
+        <p id="productDescription">
+          Everything you need, connected in one platform.
+        </p>
+      </div>
+
+      <div class="product-workspace" id="productWorkspace">
+        <div class="product-placeholder">
+          <div class="orb"><span>✦</span></div>
+          <h2>Coming to NEXORA</h2>
+          <p>This workspace will be developed with its own tools and features.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- USER PROFILE -->
+
+    <section class="profile-section" id="profileSection" hidden>
+
+      <div class="profile-hero">
+
+        <div class="profile-username-area">
+          <p class="eyebrow">NEXORA MEMBER</p>
+          <h1 id="profileDisplayName">NEXORA USER</h1>
+          <p id="profileHandle">@nexora_user</p>
+        </div>
+
+        <div class="throne-scene">
+
+          <div class="throne-glow"></div>
+
+          <div class="throne-fragments fragment-one"></div>
+          <div class="throne-fragments fragment-two"></div>
+          <div class="throne-fragments fragment-three"></div>
+          <div class="throne-fragments fragment-four"></div>
+
+          <div class="throne">
+            <div class="throne-back"></div>
+            <div class="throne-seat"></div>
+            <div class="throne-base"></div>
+
+            <div class="anime-character">
+              <div class="character-hair"></div>
+              <div class="character-head">
+                <div class="character-eyes">
+                  <span></span>
+                  <span></span>
+                </div>
+                <div class="character-mask"></div>
+              </div>
+              <div class="character-body"></div>
+              <div class="character-coat"></div>
             </div>
           </div>
-          <p class="legal-note">Do not share passwords, private information or sensitive personal details.</p>
+
+          <div class="scene-particles"></div>
+
         </div>
-      </section>
-    </main>
+
+        <p class="profile-tagline">Beyond ordinary. Beyond limits.</p>
+
+      </div>
+
+      <div class="profile-details">
+
+        <div class="profile-card">
+          <p class="eyebrow">ABOUT</p>
+          <h2>Profile Details</h2>
+          <p id="profileBio">Welcome to my NEXORA profile.</p>
+        </div>
+
+        <div class="profile-card">
+          <p class="eyebrow">MEMBERSHIP</p>
+          <h2>NEXORA Member</h2>
+          <p>Part of the NEXORA ecosystem.</p>
+        </div>
+
+        <button class="edit-profile-button" id="editProfileBtn">
+          ✎ Edit Profile
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<!-- EDIT PROFILE DIALOG -->
+
+<div class="profile-modal" id="profileModal" hidden>
+  <div class="profile-modal-card">
+
+    <button class="modal-close" id="closeProfileModal" aria-label="Close">×</button>
+
+    <h2>Edit Profile</h2>
+    <p>Customise your NEXORA identity.</p>
+
+    <label for="usernameInput">Username</label>
+    <input id="usernameInput" maxlength="24" placeholder="Your username">
+
+    <label for="bioInput">About you</label>
+    <textarea id="bioInput" maxlength="160" placeholder="Write something about yourself"></textarea>
+
+    <button class="save-profile-button" id="saveProfileBtn">
+      Save Changes
+    </button>
+
   </div>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="app.js"></script>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js"></script>
 </body>
 </html>
